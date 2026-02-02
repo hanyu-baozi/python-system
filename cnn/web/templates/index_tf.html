@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVHN 数字识别</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .upload-section {
+            margin: 20px 0;
+        }
+        #file-input {
+            display: none;
+        }
+        .custom-file-upload {
+            display: inline-block;
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 4px;
+            border: none;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        .custom-file-upload:hover {
+            background-color: #45a049;
+        }
+        #upload-btn {
+            padding: 10px 20px;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #upload-btn:hover {
+            background-color: #0b7dda;
+        }
+        #upload-btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        #image-preview {
+            margin: 20px 0;
+            max-width: 100%;
+            max-height: 300px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .result-section {
+            margin: 20px 0;
+            padding: 20px;
+            background-color: #f0f8ff;
+            border-radius: 4px;
+            display: none;
+        }
+        .result-section.show {
+            display: block;
+        }
+        .result-item {
+            margin: 15px 0;
+            font-size: 18px;
+        }
+        .label {
+            font-weight: bold;
+            color: #333;
+        }
+        .value {
+            color: #666;
+        }
+        .digits-container {
+            margin: 20px 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+        }
+        .digit-item {
+            display: inline-block;
+            margin: 10px;
+            padding: 15px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            min-width: 80px;
+        }
+        .digit-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .digit-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+        }
+        .digit-prob {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+        }
+        .error {
+            color: #f44336;
+            margin: 10px 0;
+        }
+        .loading {
+            display: none;
+            margin: 20px 0;
+        }
+        .loading.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SVHN 数字识别</h1>
+        <p>上传一张包含数字的图片，系统将自动识别图片中的数字序列。</p>
+        
+        <div class="upload-section">
+            <input type="file" id="file-input" accept="image/*">
+            <label for="file-input" class="custom-file-upload">选择图片</label>
+            <button id="upload-btn" disabled>上传识别</button>
+        </div>
+        
+        <div class="loading" id="loading">
+            <p>正在识别中...</p>
+        </div>
+        
+        <div id="image-container">
+            <img id="image-preview" src="" alt="图片预览">
+        </div>
+        
+        <div class="error" id="error"></div>
+        
+        <div class="result-section" id="result">
+            <h2>识别结果</h2>
+            
+            <div class="result-item">
+                <span class="label">预测数字长度：</span>
+                <span class="value" id="length">-</span>
+                <span class="value" id="length-prob"></span>
+            </div>
+            
+            <div class="digits-container">
+                <h3>预测数字序列</h3>
+                <div id="digits-result">
+                    <!-- 数字结果将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const fileInput = document.getElementById('file-input');
+        const uploadBtn = document.getElementById('upload-btn');
+        const imagePreview = document.getElementById('image-preview');
+        const loading = document.getElementById('loading');
+        const error = document.getElementById('error');
+        const result = document.getElementById('result');
+        const lengthElement = document.getElementById('length');
+        const lengthProbElement = document.getElementById('length-prob');
+        const digitsResultElement = document.getElementById('digits-result');
+        
+        // 预览图片
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imagePreview.src = e.target.result;
+                    imagePreview.style.display = 'block';
+                    uploadBtn.disabled = false;
+                    error.textContent = '';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // 上传图片并识别
+        uploadBtn.addEventListener('click', function() {
+            const file = fileInput.files[0];
+            if (!file) return;
+            
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            // 显示加载状态
+            loading.classList.add('show');
+            error.textContent = '';
+            result.classList.remove('show');
+            
+            // 发送请求
+            fetch('/predict', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                loading.classList.remove('show');
+                
+                if (data.error) {
+                    error.textContent = '识别失败：' + data.error;
+                } else {
+                    // 显示结果
+                    lengthElement.textContent = data.length;
+                    lengthProbElement.textContent = `(${data.length_prob.toFixed(2) * 100}%)`;
+                    
+                    // 生成数字序列
+                    digitsResultElement.innerHTML = '';
+                    for (let i = 0; i < 5; i++) {
+                        const digitItem = document.createElement('div');
+                        digitItem.className = 'digit-item';
+                        
+                        digitItem.innerHTML = `
+                            <div class="digit-label">位置 ${i+1}</div>
+                            <div class="digit-value">${data.digits[i] || '-'}</div>
+                            <div class="digit-prob">${data.digits_probs[i].toFixed(2) * 100}%</div>
+                        `;
+                        
+                        digitsResultElement.appendChild(digitItem);
+                    }
+                    
+                    result.classList.add('show');
+                }
+            })
+            .catch(err => {
+                loading.classList.remove('show');
+                error.textContent = '识别失败：网络错误或服务器问题';
+                console.error(err);
+            });
+        });
+    </script>
+</body>
+</html>

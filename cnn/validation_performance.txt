@@ -1,0 +1,206 @@
+验证集性能分析结果
+============================================================
+
+步骤: 1000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.020849021151661873
+  variables: 0.0
+
+步骤: 1000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.013130647130310535
+  variables: 0.0
+
+步骤: 2000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.11248117685317993
+  variables: 0.0
+
+步骤: 2000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.0907379537820816
+  variables: 0.0
+
+步骤: 3000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.34610316157341003
+  variables: 0.0
+
+步骤: 3000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.3527861535549164
+  variables: 0.0
+
+步骤: 4000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.6229763031005859
+  variables: 0.0
+
+步骤: 4000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.6034450531005859
+  variables: 0.0
+
+步骤: 5000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.7350338697433472
+  variables: 0.0
+
+步骤: 5000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.7578125
+  variables: 0.0
+
+步骤: 6000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.8048287034034729
+  variables: 0.0
+
+步骤: 6000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.8203595876693726
+  variables: 0.0
+
+步骤: 7000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.8472797274589539
+  variables: 0.0
+
+步骤: 7000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.8472797274589539
+  variables: 0.0
+
+步骤: 8000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.8634224534034729
+  variables: 0.0
+
+步骤: 8000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.8586690425872803
+  variables: 0.0
+
+步骤: 9000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.8647401928901672
+  variables: 0.0
+
+步骤: 9000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.8793298006057739
+  variables: 0.0
+
+步骤: 10000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.8902484774589539
+  variables: 0.0
+
+步骤: 11000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.8871423006057739
+  variables: 0.0
+
+步骤: 12000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.9033791422843933
+  variables: 0.0
+
+步骤: 13000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.9076619148254395
+  variables: 0.0
+
+步骤: 13000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.9051675200462341
+  variables: 0.0
+
+步骤: 13000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.9039909839630127
+  variables: 0.0
+
+步骤: 13000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.904085099697113
+  variables: 0.0
+
+步骤: 13000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.9081795811653137
+  variables: 0.0
+
+步骤: 13000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.8988610506057739
+  variables: 0.0
+
+步骤: 14000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.896272599697113
+  variables: 0.0
+
+步骤: 15000
+  image/image/0: 0.0
+  image/image/1: 0.0
+  image/image/2: 0.0
+  accuracy_1: 0.9163215160369873
+  variables: 0.0
+
